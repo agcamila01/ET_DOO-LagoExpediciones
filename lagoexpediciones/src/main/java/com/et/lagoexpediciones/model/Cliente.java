@@ -1,6 +1,7 @@
 package com.et.lagoexpediciones.model;
 
 public class Cliente {
+    private int id;
     private String run;
     private String nombre;
     private String apellido;
@@ -8,6 +9,17 @@ public class Cliente {
     private String correo;
 
     public Cliente() {}
+
+    
+    public Cliente(int id, String run, String nombre, String apellido, String telefono, String correo) {
+        this.id = id;
+        this.run = run;
+        this.nombre = nombre;
+        this.apellido = apellido;
+        this.telefono = telefono;
+        this.correo = correo;
+    }
+
 
     public Cliente(String run, String nombre, String apellido, String telefono, String correo) {
         this.run = run;
@@ -55,5 +67,13 @@ public class Cliente {
 
     public void setCorreo(String correo) {
         this.correo = correo;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 }
