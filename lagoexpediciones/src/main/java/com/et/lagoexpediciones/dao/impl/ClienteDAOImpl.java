@@ -13,42 +13,40 @@ import com.et.lagoexpediciones.model.Cliente;
 
 public class ClienteDAOImpl implements ClienteDAO {
     @Override
-    public boolean registrarCliente(Cliente cliente) {
+    public boolean registrarCliente(Cliente cliente) throws SQLException {
         String insertSQL = """
                 INSERT INTO clientes (run, nombre, apellido, telefono, correo)
                 VALUES (?, ?, ?, ?, ?)
                 """;
 
-            try (Connection conn = ConexionDB.getConexion();
-                PreparedStatement ps = conn.prepareStatement(insertSQL)) {
-                    ps.setString(1, cliente.getRun());
-                    ps.setString(2, cliente.getNombre());
-                    ps.setString(3, cliente.getApellido());
-                    ps.setString(4, cliente.getTelefono());
-                    ps.setString(5, cliente.getCorreo());
-
-                    return ps.executeUpdate() > 0;
-            } catch (SQLException e) {
-                System.err.println("Error al registrar un nuevo cliente: " + e.getMessage());
-                return false;
-            }
+        try (Connection conn = ConexionDB.getConexion();
+            PreparedStatement ps = conn.prepareStatement(insertSQL)) {
+                ps.setString(1, cliente.getRun());
+                ps.setString(2, cliente.getNombre());
+                ps.setString(3, cliente.getApellido());
+                ps.setString(4, cliente.getTelefono());
+                ps.setString(5, cliente.getCorreo());
+                return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("Error al registrar un nuevo cliente: " + e.getMessage());
+            throw e;
+        }
     }
 
     @Override
-    public ArrayList<Cliente> obtenerTodos() {
+    public ArrayList<Cliente> obtenerTodos() throws SQLException {
         ArrayList<Cliente> listaClientes = new ArrayList<>();
 
         String selectSQL = """
-        SELECT id, run, nombre, apellido, telefono, correo
-        FROM clientes ORDER BY id ASC
-        """;
+            SELECT id, run, nombre, apellido, telefono, correo
+            FROM clientes ORDER BY id ASC
+            """;
 
         try (Connection conn = ConexionDB.getConexion();
             PreparedStatement ps = conn.prepareStatement(selectSQL);
             ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-
                 int id = rs.getInt("id");
                 String run = rs.getString("run");
                 String nombre = rs.getString("nombre");
@@ -59,20 +57,20 @@ public class ClienteDAOImpl implements ClienteDAO {
                 Cliente cliente;
                 cliente = new Cliente(id, run, nombre, apellido, telefono, correo);
                 listaClientes.add(cliente);
-
             }
-            
         } catch (SQLException e) {
             System.err.println("Error al listar los clientes: " + e.getMessage());
-        } return  listaClientes;
+            throw e;
+        } 
+        return  listaClientes;
     }
 
     @Override
-    public boolean actualizarCliente(Cliente cliente) {
+    public boolean actualizarCliente(Cliente cliente) throws SQLException {
         String updateSQL = """
-        UPDATE clientes SET run = ?, nombre = ?, apellido = ?, telefono = ?, correo = ?
-        WHERE id = ?
-        """;
+            UPDATE clientes SET run = ?, nombre = ?, apellido = ?, telefono = ?, correo = ?
+            WHERE id = ?
+            """;
 
         try (Connection conn = ConexionDB.getConexion();
             PreparedStatement ps = conn.prepareStatement(updateSQL)) {
@@ -87,21 +85,20 @@ public class ClienteDAOImpl implements ClienteDAO {
 
         } catch (SQLException e) {
            System.err.println("Error al actualizar los datos del cliente: " + e.getMessage());
-           return false;
+           throw e;
         }
     }
 
     @Override
-    public boolean eliminarCliente(int id) {
+    public boolean eliminarCliente(int id) throws SQLException {
         String deleteSQL = "DELETE FROM clientes WHERE id = ?";
         try (Connection conn = ConexionDB.getConexion();
             PreparedStatement ps = conn.prepareStatement(deleteSQL)) {
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
-
         } catch (SQLException e) {
             System.err.println("Error al eliminar el cliente seleccionado: " + e.getMessage());
-            return false;
+            throw e;
         }
     }
 }

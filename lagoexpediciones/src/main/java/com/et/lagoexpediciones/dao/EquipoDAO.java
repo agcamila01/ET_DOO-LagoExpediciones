@@ -10,4 +10,5 @@ public interface EquipoDAO {
     ArrayList<EquipoOutdoor> obtenerTodos() throws SQLException;
     boolean actualizarEquipo(EquipoOutdoor equipo) throws SQLException;
     boolean eliminarEquipo(int id) throws SQLException;
+    int contarArriendosActivos(int clienteId) throws SQLException;
 }
