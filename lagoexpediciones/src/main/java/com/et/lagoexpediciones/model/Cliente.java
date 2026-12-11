@@ -7,9 +7,6 @@ public class Cliente {
     private String apellido;
     private String telefono;
     private String correo;
-
-    public Cliente() {}
-
     
     public Cliente(int id, String run, String nombre, String apellido, String telefono, String correo) {
         this.id = id;
@@ -27,6 +24,14 @@ public class Cliente {
         this.apellido = apellido;
         this.telefono = telefono;
         this.correo = correo;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getRun() {
@@ -69,11 +74,7 @@ public class Cliente {
         this.correo = correo;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+    public String getNombreCompleto() {
+        return nombre + " " + apellido;
     }
 }
