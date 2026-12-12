@@ -1,25 +1,44 @@
 package com.et.lagoexpediciones.model;
 
 public class Carpa extends EquipoOutdoor {
+    public static final int RECARGO_IMPERMEABLE = 2000;
+    public static final int MIN_CAPACIDAD = 1;
+    public static final int MAX_CAPACIDAD = 10;
     private int capacidadPersonas;
     private boolean esImpermeable;
 
-    public Carpa() {}
 
-    public Carpa(String codigo, String marca, String modelo, String estado, String condicion, int diasArriendo, double tarifaDiaria, Cliente clienteAsociado, int capacidadPersonas, boolean esImpermeable){
-        super(codigo, marca, modelo, estado, condicion, diasArriendo, tarifaDiaria, clienteAsociado);
-        this.capacidadPersonas = capacidadPersonas;
-        this.esImpermeable = esImpermeable;
+    public Carpa(int id, String codigo, String marca, String modelo, String estado, String condicion, int diasArriendo, int tarifaDiaria, int capacidadPersonas, boolean esImpermeable){
+        super(id, codigo, marca, modelo, estado, condicion, diasArriendo, tarifaDiaria);
+        setCapacidadPersonas(capacidadPersonas);
+        setEsImpermeable(esImpermeable);
+    }
+
+    public Carpa(String marca, String modelo, String estado, String condicion, int diasArriendo, int tarifaDiaria, int capacidadPersonas, boolean esImpermeable) {
+        super(marca, modelo, estado, condicion, diasArriendo, tarifaDiaria);
+        setCapacidadPersonas(capacidadPersonas);
+        setEsImpermeable(esImpermeable);
+    } 
+
+    @Override 
+    public String getTipoEquipo() {
+        return "Carpa";
     }
 
     @Override
     public int calcularCostoArriendo() {
-        return (int) (diasArriendo * (tarifaDiaria + (esImpermeable ? 2000 : 0)));
+        return this.getDiasArriendo() * (this.getTarifaDiaria() + recargoImpermeable());
+    }
+
+    @Override
+    public String getCaracteristicas() {
+        return capacidadPersonas + " personas \u00B7 " + (esImpermeable ? "Impermeable" : "No impermeable");
     }
 
     @Override
     public String generarDetalleCobro() {
-        return codigo + " - Carpa " + marca + " " + modelo + " | Total: $" + calcularCostoArriendo();
+        return super.generarDetalleCobro() + "Capacidad: " + capacidadPersonas + " personas(s)\n" + "Impermeable: " + (esImpermeable ? "S" : "N") + "\n" + "Recargo impermeable por día: " + recargoImpermeable() + "\n"
+        + "Cálculo: " + getDiasArriendo() + " días x (" + getTarifaDiaria() + " + " + recargoImpermeable() + ")\n" + lineaTotal();
     }
     
     public int getCapaciodadPersonas() {
@@ -36,5 +55,9 @@ public class Carpa extends EquipoOutdoor {
 
     public void setEsImpermeable(boolean esImpermeable) {
         this.esImpermeable = esImpermeable;
+    }
+
+    private int recargoImpermeable() {
+        return esImpermeable ? RECARGO_IMPERMEABLE : 0;
     }
 }

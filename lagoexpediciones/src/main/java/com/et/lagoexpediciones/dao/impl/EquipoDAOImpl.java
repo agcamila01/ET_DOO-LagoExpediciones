@@ -63,7 +63,7 @@ public class EquipoDAOImpl implements EquipoDAO {
 
                 EquipoOutdoor equipo;
                 if ("Carpa".equals(tipoEquipo)) {
-                    int capacidadPersonas = rs.getInt("cantidad_personas");
+                    int capacidadPersonas = rs.getInt("capacidad_personas");
                     boolean esImpermeable = "S".equals(rs.getString("es_impermeable"));
                     equipo = new Carpa(id, codigo, marca, modelo, estado, condicion, diasArriendo, tarifaDiaria, capacidadPersonas, esImpermeable);
                 } else if ("Kayak".equals(tipoEquipo)) {
