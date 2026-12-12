@@ -146,7 +146,7 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
         return cliente;
     }
 
-    public void setClienteAsociado(Cliente cliente) {
+    public void setCliente(Cliente cliente) {
         this.cliente = cliente;
     }
 

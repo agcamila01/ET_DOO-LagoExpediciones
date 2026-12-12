@@ -41,7 +41,7 @@ public class Carpa extends EquipoOutdoor {
         + "Cálculo: " + getDiasArriendo() + " días x (" + getTarifaDiaria() + " + " + recargoImpermeable() + ")\n" + lineaTotal();
     }
     
-    public int getCapaciodadPersonas() {
+    public int getCapacidadPersonas() {
         return capacidadPersonas;
     }
 
