@@ -45,7 +45,13 @@ public class EquipoController {
             equipoRepository.actualizar(equipo);
         }
 
-
+        public void eliminarEquipo(EquipoOutdoor equipo) {
+            validarSeleccion(equipo);
+            if(ESTADO_ARRENDADO.equals(equipo.getEstado())){
+                throw new IllegalStateException("No se puede eliminar el equipo " + equipo.getCodigo() + "porque está arrendado. Primero debe devolverse.");
+            }
+            equipoRepository.eliminar(equipo.getId());
+        }
     
     public void arrendarEquipo(EquipoOutdoor equipo, Cliente cliente, int dias){
         validarSeleccion(equipo);
