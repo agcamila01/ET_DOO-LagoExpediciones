@@ -6,16 +6,19 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 import java.util.ArrayList;
+import java.util.List;
 
+import com.et.lagoexpediciones.dao.ClienteDAO;
 import com.et.lagoexpediciones.dao.EquipoDAO;
 import com.et.lagoexpediciones.database.ConexionDB;
 import com.et.lagoexpediciones.model.Bicicleta;
 import com.et.lagoexpediciones.model.Carpa;
-import com.et.lagoexpediciones.model.Cliente;
 import com.et.lagoexpediciones.model.EquipoOutdoor;
 import com.et.lagoexpediciones.model.Kayak;
 
 public class EquipoDAOImpl implements EquipoDAO {
+    private final ClienteDAO clienteDAO = new ClienteDAOImpl();
+
     @Override
     public boolean registrarEquipo(EquipoOutdoor equipo) throws SQLException {
         String insertSQL = """
@@ -35,16 +38,13 @@ public class EquipoDAOImpl implements EquipoDAO {
     }
 
     @Override
-    public ArrayList<EquipoOutdoor> obtenerTodos() throws SQLException {
-        ArrayList<EquipoOutdoor> listaEquipos = new ArrayList<>();
+    public List<EquipoOutdoor> obtenerTodos() throws SQLException {
+        List<EquipoOutdoor> listaEquipos = new ArrayList<>();
 
         String selectSQL = """
-                SELECT e.id, e.codigo, e.tipo_equipo, e.marca, e.modelo, e.estado, e.condicion, e.dias_arriendo, e.tarifa_diaria,
-                e.capacidad_personas, e.es_impermeable, e.cantidad_plazas, e.capacidad_maxima, e.tipo_bicicleta, e.aro,
-                e.cliente_id, c.run, c.nombre, c.apellido, c.telefono, c.correo
-                FROM equipo_outdoor e
-                LEFT JOIN clientes c ON e.cliente_id = c.id
-                ORDER BY e.id ASC
+                SELECT id, codigo, tipo_equipo, marca, modelo, estado, condicion, dias_arriendo, tarifa_diaria,
+                capacidad_personas, es_impermeable, cantidad_plazas, capacidad_maxima, tipo_bicicleta, aro, cliente_id
+                FROM equipo_outdoor ORDER BY e.id ASC
                 """;
         try (Connection connection = ConexionDB.getConexion(); 
              PreparedStatement ps = connection.prepareStatement(selectSQL); 
@@ -80,8 +80,7 @@ public class EquipoDAOImpl implements EquipoDAO {
 
                 int clienteId = rs.getInt("cliente_id");
                 if (!rs.wasNull()) {
-                    Cliente cliente = new Cliente(clienteId, rs.getString("run"), rs.getString("nombre"), rs.getString("apellido"), rs.getString("telefono"), rs.getString("correo"));
-                    equipo.setCliente(cliente);
+                    equipo.setCliente(clienteDAO.buscarPorId(clienteId));
                 }
                 listaEquipos.add(equipo);
             }
@@ -127,10 +126,11 @@ public class EquipoDAOImpl implements EquipoDAO {
 
     @Override
     public int contarArriendosActivos(int clienteID) throws SQLException {
-        String countSQL = "SELECT COUNT(*) FROM equipo_outdoor WHERE cliente_id = ? AND estado = 'Arrendado'";
+        String countSQL = "SELECT COUNT(*) FROM equipo_outdoor WHERE cliente_id = ? AND estado = ?";
         try (Connection connection = ConexionDB.getConexion();
              PreparedStatement ps = connection.prepareStatement(countSQL)){
             ps.setInt(1, clienteID);
+            ps.setString(2, EquipoOutdoor.ESTADOS.get(1));
             try (ResultSet rs = ps.executeQuery()) {
                 rs.next();
                 return rs.getInt(1);

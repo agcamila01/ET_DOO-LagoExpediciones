@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 import com.et.lagoexpediciones.dao.ClienteDAO;
 import com.et.lagoexpediciones.database.ConexionDB;
@@ -28,14 +29,14 @@ public class ClienteDAOImpl implements ClienteDAO {
                 ps.setString(5, cliente.getCorreo());
                 return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.err.println("Error al registrar un nuevo cliente: " + e.getMessage());
+            System.err.println("Error al registrar: " + e.getMessage());
             throw e;
         }
     }
 
     @Override
-    public ArrayList<Cliente> obtenerTodos() throws SQLException {
-        ArrayList<Cliente> listaClientes = new ArrayList<>();
+    public List<Cliente> obtenerTodos() throws SQLException {
+        List<Cliente> listaClientes = new ArrayList<>();
 
         String selectSQL = """
             SELECT id, run, nombre, apellido, telefono, correo
@@ -84,7 +85,7 @@ public class ClienteDAOImpl implements ClienteDAO {
             return ps.executeUpdate() > 0;
 
         } catch (SQLException e) {
-           System.err.println("Error al actualizar los datos del cliente: " + e.getMessage());
+           System.err.println("Error al actualizar: " + e.getMessage());
            throw e;
         }
     }
@@ -100,5 +101,26 @@ public class ClienteDAOImpl implements ClienteDAO {
             System.err.println("Error al eliminar el cliente seleccionado: " + e.getMessage());
             throw e;
         }
+    }
+
+    @Override
+    public Cliente buscarPorId(int id) throws SQLException {
+        String selectSQL = """
+         SELECT id, run, nombre, apellido, telefono, correo 
+         FROM cliente WHERE id = ? """; 
+
+        try (Connection conn = ConexionDB.getConexion();
+            PreparedStatement ps = conn.prepareStatement(selectSQL)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Cliente(rs.getInt("id"), rs.getString("run"), rs.getString("nombre"), rs.getString("apellido"), rs.getString("telefono"), rs.getString("correo"));
+                }
+                return null;
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al buscar el cliente: " + e.getMessage());
+            throw e;
+        }           
     }
 }
