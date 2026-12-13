@@ -7,7 +7,7 @@ import javafx.stage.Stage;
 
 public class LagoExpedicionesApp extends Application {
     @Override
-    public void start(Stage primaryStage) throws Exception {
+    public void start(Stage primaryStage) {
         HomeView homeView = new HomeView();
         homeView.home(primaryStage);
     }
