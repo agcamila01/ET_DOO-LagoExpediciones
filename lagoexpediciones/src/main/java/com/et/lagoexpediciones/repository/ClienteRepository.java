@@ -1,16 +1,18 @@
 package com.et.lagoexpediciones.repository;
 
 import java.sql.SQLException;
-import java.util.ArrayList;
+import java.sql.SQLIntegrityConstraintViolationException;
+import java.util.List;
 
 import com.et.lagoexpediciones.dao.ClienteDAO;
+import com.et.lagoexpediciones.dao.impl.ClienteDAOImpl;
 import com.et.lagoexpediciones.model.Cliente;
 
 public class ClienteRepository {
     private final ClienteDAO clienteDAO;
 
-    public ClienteRepository(ClienteDAO clienteDAO) {
-        this.clienteDAO = clienteDAO;
+    public ClienteRepository() {
+        this.clienteDAO = new ClienteDAOImpl();
     }
 
     public void registrar(Cliente cliente) {
@@ -18,12 +20,14 @@ public class ClienteRepository {
             if (!clienteDAO.registrarCliente(cliente)) {
                 throw new IllegalStateException("No se registró el cliente.");
             }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new IllegalArgumentException("Ya existe un cliente con el RUN " + cliente.getRun() + ".", e);
         } catch (SQLException e) {
             throw new RuntimeException("Error al registrar el cliente", e);
         }
     }
 
-    public ArrayList<Cliente> listar() {
+    public List<Cliente> listar() {
         try {
             return clienteDAO.obtenerTodos();
         } catch (SQLException e) {
@@ -36,6 +40,8 @@ public class ClienteRepository {
             if (!clienteDAO.actualizarCliente(cliente)) {
                 throw new IllegalStateException("El cliente no fue actualizado porque no existe.");
             }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new IllegalArgumentException("Ya existe un cliente con el RUN " + cliente.getRun() + ".", e);
         } catch (SQLException e) {
             throw new RuntimeException("Error al actualizar el cliente", e);
         }

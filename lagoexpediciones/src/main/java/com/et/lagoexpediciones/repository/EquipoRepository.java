@@ -1,15 +1,17 @@
 package com.et.lagoexpediciones.repository;
 
 import java.sql.SQLException;
-import java.util.ArrayList;
+import java.util.List;
+
 import com.et.lagoexpediciones.dao.EquipoDAO;
+import com.et.lagoexpediciones.dao.impl.EquipoDAOImpl;
 import com.et.lagoexpediciones.model.EquipoOutdoor;
 
 public class EquipoRepository {
     private final EquipoDAO equipoDAO;
 
-    public EquipoRepository(EquipoDAO equipoDAO) {
-        this.equipoDAO = equipoDAO;
+    public EquipoRepository() {
+        this.equipoDAO = new EquipoDAOImpl();
     }
 
     public void registrar(EquipoOutdoor equipoOutdoor) {
@@ -22,7 +24,7 @@ public class EquipoRepository {
         }
     }
 
-    public ArrayList<EquipoOutdoor> listar() {
+    public List<EquipoOutdoor> listar() {
         try {
             return equipoDAO.obtenerTodos();
         } catch (SQLException e) {
@@ -56,6 +58,5 @@ public class EquipoRepository {
         } catch (SQLException e) {
             throw new RuntimeException("Error al contar los arriendos activos del cliente", e);
         }
-    }
-    
+    } 
 }
