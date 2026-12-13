@@ -22,7 +22,6 @@ public class ClienteView {
     private ClienteController clienteController = new ClienteController();
     private ObservableList<Cliente> listaClientes = FXCollections.observableArrayList();
     private TableView<Cliente> tablaClientes = new TableView<>();
-
     private Cliente clienteSeleccionado = null;
 
     public VBox clienteData() {

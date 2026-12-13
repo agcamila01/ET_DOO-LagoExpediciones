@@ -51,7 +51,7 @@ public class ClienteCRUDView {
 
     private VBox crearFormulario() {
         Label lblTitulo = new Label("Datos del cliente");
-        lblTitulo.setStyle("-fx-font-size: 15px; -fx-font-weight: bold");
+        lblTitulo.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
 
         txtRun.setPromptText("12345678-9");
         txtNombre.setPromptText(Cliente.MIN_LARGO_NOMBRE + " a " + Cliente.MAX_LARGO_NOMBRE + " caracteres");
