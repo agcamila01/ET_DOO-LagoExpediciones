@@ -55,7 +55,7 @@ public class ClienteCRUDView {
 
         txtRun.setPromptText("12345678-9");
         txtNombre.setPromptText(Cliente.MIN_LARGO_NOMBRE + " a " + Cliente.MAX_LARGO_NOMBRE + " caracteres");
-        txtApellido.setPromptText(Cliente.MAX_LARGO_NOMBRE + " a " + Cliente.MAX_LARGO_NOMBRE + " caracteres");
+        txtApellido.setPromptText(Cliente.MIN_LARGO_NOMBRE + " a " + Cliente.MAX_LARGO_NOMBRE + " caracteres");
         txtTelefono.setPromptText("+56912345678");
         txtCorreo.setPromptText("nombre@correo.cl");
 
@@ -63,15 +63,15 @@ public class ClienteCRUDView {
         gridFormulario.setHgap(10);
         gridFormulario.setVgap(10);
         gridFormulario.addRow(0, new Label("RUN:"), txtRun);
-        gridFormulario.addRow(1, new Label("Nombre"), txtNombre);
-        gridFormulario.addRow(2, new Label("Apellido"), txtApellido);
+        gridFormulario.addRow(1, new Label("Nombre:"), txtNombre);
+        gridFormulario.addRow(2, new Label("Apellido:"), txtApellido);
         gridFormulario.addRow(3, new Label("Teléfono:"), txtTelefono);
         gridFormulario.addRow(4, new Label("Correo:"), txtCorreo);
 
         Button btnGuardar = new Button(clienteEditado == null ? "Registrar" : "Guardar cambios");
         Button btnCancelar = new Button("Cancelar");
         btnGuardar.setDefaultButton(true);
-        btnCancelar.setDefaultButton(true);
+        btnCancelar.setCancelButton(true);
 
         btnGuardar.setOnAction(e -> guardar());
         btnCancelar.setOnAction(e -> ventana.close());

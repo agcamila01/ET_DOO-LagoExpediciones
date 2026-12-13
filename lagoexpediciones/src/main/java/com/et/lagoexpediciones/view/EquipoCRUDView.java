@@ -69,7 +69,7 @@ public class EquipoCRUDView {
         ventana.setResizable(false);
 
         if (equipoEditado == null) {
-            ventana.setTitle("Registrar Equipo");
+            ventana.setTitle("Registrar equipo");
             cmbTipoEquipo.setValue(CARPA);
             cmbEstado.setValue(EquipoOutdoor.ESTADOS.get(0));
             cmbCondicion.setValue(EquipoOutdoor.CONDICIONES.get(0));
@@ -84,18 +84,18 @@ public class EquipoCRUDView {
 
     private VBox crearFormulario() {
         Label lblTitulo = new Label("Datos del equipo");
-        lblTitulo.setStyle("-fx-font-size: 15 px; -fx-font-weight: bold;");
+        lblTitulo.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
 
         txtDias.setPromptText(EquipoOutdoor.MIN_DIAS + " a " + EquipoOutdoor.MAX_DIAS);
         txtTarifa.setPromptText(EquipoOutdoor.MIN_TARIFA + " a " + EquipoOutdoor.MAX_TARIFA);
-        txtMarca.setPromptText(EquipoOutdoor.MIN_LARGO_TEXTO + " a " + EquipoOutdoor.MAX_LARGO_TEXTO);
-        txtModelo.setPromptText(EquipoOutdoor.MIN_LARGO_TEXTO + " a " + EquipoOutdoor.MAX_LARGO_TEXTO);
+        txtMarca.setPromptText(EquipoOutdoor.MIN_LARGO_TEXTO + " a " + EquipoOutdoor.MAX_LARGO_TEXTO + " caracteres");
+        txtModelo.setPromptText(EquipoOutdoor.MIN_LARGO_TEXTO + " a " + EquipoOutdoor.MAX_LARGO_TEXTO + " caracteres");
         txtCapacidadPersonas.setPromptText(Carpa.MIN_CAPACIDAD + " a " + Carpa.MAX_CAPACIDAD);
         txtCantidadPlazas.setPromptText(Kayak.MIN_PLAZAS + " a " + Kayak.MAX_PLAZAS);
         txtCapacidadMaxima.setPromptText(Kayak.MIN_CAPACIDAD_KG + " a " + Kayak.MAX_CAPACIDAD_KG);
         txtAro.setPromptText("ej: 26 o 27.5");
 
-        cmbEstado.setDisable(false);
+        cmbEstado.setDisable(true);
         txtDias.setDisable(true);
         for (ComboBox<String> cmb : List.of(cmbTipoEquipo, cmbEstado, cmbCondicion, cmbTipoBicicleta)) {
             cmb.setMaxWidth(Double.MAX_VALUE);
@@ -122,7 +122,7 @@ public class EquipoCRUDView {
 
         configurarPanel(panelKayak);
         panelKayak.addRow(0, new Label("Cantidad de plazas:"), txtCantidadPlazas);
-        panelKayak.addRow(1, new Label("Capacidad máx. (kg)"), txtCapacidadMaxima);
+        panelKayak.addRow(1, new Label("Capacidad máx. (kg):"), txtCapacidadMaxima);
 
         configurarPanel(panelBicicleta);
         panelBicicleta.addRow(0, new Label("Tipo de bicicleta:"), cmbTipoBicicleta);

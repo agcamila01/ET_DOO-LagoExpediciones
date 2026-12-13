@@ -11,7 +11,7 @@ public class EquipoController {
     private static final String ESTADO_DISPONIBLE = EquipoOutdoor.ESTADOS.get(0);
     private static final String ESTADO_ARRENDADO = EquipoOutdoor.ESTADOS.get(1);
     private static final String ESTADO_EN_LIMPIEZA = EquipoOutdoor.ESTADOS.get(2);
-    private static final String CONDICION_AVERIADO = EquipoOutdoor.ESTADOS.get(2);
+    private static final String CONDICION_AVERIADO = EquipoOutdoor.CONDICIONES.get(2);
 
     private EquipoRepository equipoRepository;
 
@@ -36,12 +36,12 @@ public class EquipoController {
         validarEquipo(equipo);
 
         if (equipo.getId() <= 0) {
-            throw new IllegalArgumentException("Seleccione un equipo de la tabla");
+            throw new IllegalArgumentException("Seleccione un equipo de la tabla.");
         }
 
         if (ESTADO_ARRENDADO.equals(equipo.getEstado())) {
             throw new IllegalStateException("No se puede actualizar el equipo "
-                    + equipo.getCodigo() + " porque está arrendado. Primero debe devolverse. ");
+                    + equipo.getCodigo() + " porque está arrendado. Primero debe devolverse.");
         }
         equipoRepository.actualizar(equipo);
     }
@@ -50,7 +50,7 @@ public class EquipoController {
         validarSeleccion(equipo);
         if (ESTADO_ARRENDADO.equals(equipo.getEstado())) {
             throw new IllegalStateException("No se puede eliminar el equipo " + equipo.getCodigo()
-                    + "porque está arrendado. Primero debe devolverse.");
+                    + " porque está arrendado. Primero debe devolverse.");
         }
         equipoRepository.eliminar(equipo.getId());
     }
@@ -59,7 +59,7 @@ public class EquipoController {
         validarSeleccion(equipo);
 
         if (cliente == null || cliente.getId() <= 0) {
-            throw new IllegalArgumentException("Seleccione el cliente que arrienda el equipo");
+            throw new IllegalArgumentException("Seleccione el cliente que arrienda el equipo.");
         }
 
         validarEstadoActual(equipo, ESTADO_DISPONIBLE, "arrendar");
@@ -117,7 +117,7 @@ public class EquipoController {
 
     private void validarSeleccion(EquipoOutdoor equipo) {
         if (equipo == null || equipo.getId() <= 0) {
-            throw new IllegalArgumentException("Seleccione un equipo de la tabla. ");
+            throw new IllegalArgumentException("Seleccione un equipo de la tabla.");
 
         }
     }

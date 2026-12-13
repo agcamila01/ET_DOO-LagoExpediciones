@@ -107,7 +107,7 @@ public class ClienteDAOImpl implements ClienteDAO {
     public Cliente buscarPorId(int id) throws SQLException {
         String selectSQL = """
          SELECT id, run, nombre, apellido, telefono, correo 
-         FROM cliente WHERE id = ? """; 
+         FROM clientes WHERE id = ? """; 
 
         try (Connection conn = ConexionDB.getConexion();
             PreparedStatement ps = conn.prepareStatement(selectSQL)) {

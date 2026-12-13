@@ -37,7 +37,7 @@ public class Carpa extends EquipoOutdoor {
 
     @Override
     public String generarDetalleCobro() {
-        return super.generarDetalleCobro() + "Capacidad: " + capacidadPersonas + " personas(s)\n" + "Impermeable: " + (esImpermeable ? "Si" : "No") + "\n" + "Recargo impermeable por día: " + formatearMonto(recargoImpermeable()) + "\n"
+        return super.generarDetalleCobro() + "Capacidad: " + capacidadPersonas + " persona(s)\n" + "Impermeable: " + (esImpermeable ? "Sí" : "No") + "\n" + "Recargo impermeable por día: " + formatearMonto(recargoImpermeable()) + "\n"
         + "Cálculo: " + getDiasArriendo() + " días x (" + formatearMonto(getTarifaDiaria()) + " + " + formatearMonto(recargoImpermeable()) + ")\n" + lineaTotal();
     }
     

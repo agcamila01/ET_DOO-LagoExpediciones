@@ -88,7 +88,7 @@ public class Cliente {
     }
 
     public void setTelefono(String telefono) {
-        this.telefono = validarLargo(telefono, "Telefono", MIN_LARGO_TELEFONO, MAX_LARGO_TELEFONO);
+        this.telefono = validarLargo(telefono, "Teléfono", MIN_LARGO_TELEFONO, MAX_LARGO_TELEFONO);
     }
 
     public String getCorreo() {

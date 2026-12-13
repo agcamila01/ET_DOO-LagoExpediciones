@@ -5,7 +5,7 @@ import java.text.DecimalFormatSymbols;
 import java.util.List;
 
 public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
-    public static final List<String> ESTADOS = List.of("Disponible", "Arrendado", "En limpieza");
+    public static final List<String> ESTADOS = List.of("Disponible", "Arrendado", "En Limpieza");
     public static final List<String> CONDICIONES = List.of("Bueno", "Regular", "Averiado");
     public static final int MIN_DIAS = 0;
     public static final int MAX_DIAS = 30;
@@ -32,7 +32,7 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
 
     public EquipoOutdoor(String marca, String modelo, String estado, String condicion, int diasArriendo, int tarifaDiaria) {
         setMarca(marca);
-        setMarca(marca);
+        setModelo(modelo);
         setEstado(estado);
         setCondicion(condicion);
         setDiasArriendo(diasArriendo);
@@ -50,13 +50,13 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
 
         String clienteDetalle = cliente == null ? "Sin cliente" : cliente.getNombreCompleto() + " (" + cliente.getRun() + ")";
 
-        return "DETALLE DE COBRO - LAGO EXPEDICIONES\n" + "----------------------------------\n" + "Código: " + codigoDetalle + "\n" + "Tipo de Equipo: " + getTipoEquipo() + "\n"
-        + "Marca/Modelo: " + marca + " / " + modelo + "\n" + "Estado: " + estado + "\n" + "Condicion: " + condicion + "\n" + "Cliente: " + clienteDetalle + "\n" + 
-        "Días de Arriendo: " + diasArriendo + "\n" + "Tarifa Diaria: " + formatearMonto(tarifaDiaria) + "\n";
+        return "DETALLE DE COBRO - LAGO EXPEDICIONES\n" + "----------------------------------\n" + "Código: " + codigoDetalle + "\n" + "Tipo de equipo: " + getTipoEquipo() + "\n"
+        + "Marca/Modelo: " + marca + " / " + modelo + "\n" + "Estado: " + estado + "\n" + "Condición: " + condicion + "\n" + "Cliente: " + clienteDetalle + "\n" + 
+        "Días de arriendo: " + diasArriendo + "\n" + "Tarifa diaria: " + formatearMonto(tarifaDiaria) + "\n";
     }
 
     protected String lineaTotal() {
-        return "---------------------------------\n" + "TOTAL A PAGAR" + formatearMonto(calcularCostoArriendo());
+        return "---------------------------------\n" + "TOTAL A PAGAR: " + formatearMonto(calcularCostoArriendo());
     }
 
     public static String formatearMonto(int monto) {
@@ -76,17 +76,13 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
 
     private static String validarTexto(String valor, String campo) {
         if (valor == null || valor.isBlank()) {
-            throw new IllegalArgumentException("El campo " + campo + " no puede estar vacío.");
+            throw new IllegalArgumentException("El campo '" + campo + "' no puede estar vacío.");
         }
         String limpio = valor.trim();
         if (limpio.length() < MIN_LARGO_TEXTO || limpio.length() > MAX_LARGO_TEXTO) {
-            throw new IllegalArgumentException("El campo " + campo + " debe tener entre " + MIN_LARGO_TEXTO + " y " + MAX_LARGO_TEXTO + " caracteres");
+            throw new IllegalArgumentException("El campo '" + campo + "' debe tener entre " + MIN_LARGO_TEXTO + " y " + MAX_LARGO_TEXTO + " caracteres.");
         }
         return limpio;
-    }
-
-    public boolean puedeCambiarEstado(String nuevoEstado) {
-        return estado.equals(nuevoEstado) || siguienteEstado(estado).equals(nuevoEstado);
     }
     
     public int getId() {
@@ -106,7 +102,7 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
     }
 
     public void setMarca(String marca) {
-        this.marca = validarTexto(marca, "marca");
+        this.marca = validarTexto(marca, "Marca");
     }
     
     public String getModelo() {

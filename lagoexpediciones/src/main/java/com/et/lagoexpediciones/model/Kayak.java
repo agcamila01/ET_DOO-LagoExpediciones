@@ -37,14 +37,14 @@ public class Kayak extends EquipoOutdoor {
 
     @Override
     public String getCaracteristicas() {
-        return cantidadPlazas + (cantidadPlazas == 1 ? " plaza" : " plazas") + " \n00B7 máx. " + capacidadMaxima + " kg";
+        return cantidadPlazas + (cantidadPlazas == 1 ? " plaza" : " plazas") + " \u00B7 máx. " + capacidadMaxima + " kg";
     }
     
     @Override
     public String generarDetalleCobro() {
         return super.generarDetalleCobro() + "Cantidad de plazas: " + cantidadPlazas + "\n" + "Capacidad máxima: " + capacidadMaxima + " kg\n" + "Recargo por plaza adicional por día: "
         + formatearMonto(RECARGO_PLAZA_ADICIONAL) + " x " + (cantidadPlazas - 1) + " = " + formatearMonto(recargoPlazas()) + "\n" + "Cálculo: " + getDiasArriendo() + " días x (" + formatearMonto(getTarifaDiaria()) 
-        + " x " + formatearMonto(recargoPlazas()) + ")\n" + lineaTotal();
+        + " + " + formatearMonto(recargoPlazas()) + ")\n" + lineaTotal();
     }
     
     public int getCantidadPlazas() {
@@ -53,7 +53,7 @@ public class Kayak extends EquipoOutdoor {
 
     public void setCantidadPlazas(int cantidadPlazas) {
         if (cantidadPlazas < MIN_PLAZAS || cantidadPlazas > MAX_PLAZAS) {
-            throw new IllegalArgumentException("La cantidad de plaza debe estar entre " + MIN_PLAZAS + " y " + MAX_PLAZAS + ".");
+            throw new IllegalArgumentException("La cantidad de plazas debe estar entre " + MIN_PLAZAS + " y " + MAX_PLAZAS + ".");
         }
         this.cantidadPlazas = cantidadPlazas;
     }

@@ -52,7 +52,7 @@ public class ClienteController {
 
         int arriendosActivos = equipoRepository.contarArriendosActivos(id);
         if (arriendosActivos > 0) {
-            throw new  IllegalArgumentException("No se puede eliminar el cliente porque tiene " + arriendosActivos + " equipo(s) arrendado(s). Primero deben devolverse.");
+            throw new  IllegalStateException("No se puede eliminar el cliente porque tiene " + arriendosActivos + " equipo(s) arrendado(s). Primero deben devolverse.");
         }
         clienteRepository.eliminar(id);
     }

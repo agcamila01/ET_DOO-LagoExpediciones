@@ -44,7 +44,7 @@ public class EquipoDAOImpl implements EquipoDAO {
         String selectSQL = """
                 SELECT id, codigo, tipo_equipo, marca, modelo, estado, condicion, dias_arriendo, tarifa_diaria,
                 capacidad_personas, es_impermeable, cantidad_plazas, capacidad_maxima, tipo_bicicleta, aro, cliente_id
-                FROM equipo_outdoor ORDER BY e.id ASC
+                FROM equipo_outdoor ORDER BY id ASC
                 """;
         try (Connection connection = ConexionDB.getConexion(); 
              PreparedStatement ps = connection.prepareStatement(selectSQL); 
@@ -75,7 +75,7 @@ public class EquipoDAOImpl implements EquipoDAO {
                     double aro = rs.getDouble("aro");
                     equipo = new Bicicleta(id, codigo, marca, modelo, estado, condicion, diasArriendo, tarifaDiaria, tipoBicicleta, aro);
                 } else {
-                    throw new SQLException("El Equipo solo puede ser Carpa, Kayak o Bicicleta.");
+                    throw new IllegalStateException("El Equipo solo puede ser Carpa, Kayak o Bicicleta.");
                 }
 
                 int clienteId = rs.getInt("cliente_id");
@@ -182,7 +182,7 @@ public class EquipoDAOImpl implements EquipoDAO {
             ps.setString(primerEspecifico + 4, bicicleta.getTipoBicicleta());
             ps.setDouble(primerEspecifico + 5, bicicleta.getAro());
         } else {
-            throw new SQLException("El equipo sólo puede ser del tipo Carpa, Kayak o Bicicleta");
+            throw new IllegalArgumentException("El equipo sólo puede ser del tipo Carpa, Kayak o Bicicleta");
         }
     }
 }

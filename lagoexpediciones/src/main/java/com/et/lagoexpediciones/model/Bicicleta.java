@@ -46,8 +46,8 @@ public class Bicicleta extends EquipoOutdoor {
 
     @Override
     public String generarDetalleCobro() {
-        return super.generarDetalleCobro() + "Tipo Bicicleta: " + tipoBicicleta + "\n" + "Aro: " + aro + "\n" + "Recargo por tipo por día: " + formatearMonto(recargoTipo()) + "\n"
-        + "Cálculo: " + getDiasArriendo() + " días x (" + formatearMonto(getTarifaDiaria()) + " + " + formatearMonto(recargoTipo()) + ") \n" + lineaTotal(); 
+        return super.generarDetalleCobro() + "Tipo de bicicleta: " + tipoBicicleta + "\n" + "Aro: " + aro + "\n" + "Recargo por tipo por día: " + formatearMonto(recargoTipo()) + "\n"
+        + "Cálculo: " + getDiasArriendo() + " días x (" + formatearMonto(getTarifaDiaria()) + " + " + formatearMonto(recargoTipo()) + ")\n" + lineaTotal(); 
     }
 
     public String getTipoBicicleta() {
@@ -71,7 +71,7 @@ public class Bicicleta extends EquipoOutdoor {
     public void setAro(double aro) {
         boolean masDeUnDecimal = Math.round(aro * 10) / 10.0 != aro;
         if (aro < MIN_ARO || aro > MAX_ARO || masDeUnDecimal) {
-            throw new  IllegalArgumentException("El aro debe tener 1 o 2 enteros y como máximo un decimal (ej: 26 o 27.5)");
+            throw new  IllegalArgumentException("El aro debe tener 1 o 2 enteros y como máximo un decimal (ej: 26 o 27.5).");
         }
         this.aro = aro;
     }

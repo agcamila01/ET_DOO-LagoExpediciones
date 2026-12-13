@@ -77,7 +77,7 @@ public class EquipoView {
         columnaId.setPrefWidth(40);
 
         TableColumn<EquipoOutdoor, String> columnaCodigo = new TableColumn<>("Código");
-        columnaCodigo.setCellValueFactory(new PropertyValueFactory<>("código"));
+        columnaCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
 
         TableColumn<EquipoOutdoor, String> columnaTipo = new TableColumn<>("Tipo");
         columnaTipo.setCellValueFactory(new PropertyValueFactory<>("tipoEquipo"));
@@ -111,7 +111,7 @@ public class EquipoView {
         columnaCliente.setCellValueFactory(new PropertyValueFactory<>("nombreCliente"));
         columnaCliente.setPrefWidth(130);
 
-        tablaEquipos.getColumns().add(columnaMarca);
+        tablaEquipos.getColumns().add(columnaId);
         tablaEquipos.getColumns().add(columnaCodigo);
         tablaEquipos.getColumns().add(columnaTipo);
         tablaEquipos.getColumns().add(columnaMarca);
@@ -196,7 +196,7 @@ public class EquipoView {
 
     private VBox crearPanelArriendo() {
         Label lblTitulo = new Label("Arriendo del equipo seleccionado");
-        lblTitulo.setStyle("-fx-font-size: 15 px; -fx-font-weight: bold;");
+        lblTitulo.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
 
         cmbCliente.setConverter(new StringConverter<Cliente>() {
             @Override
@@ -219,7 +219,7 @@ public class EquipoView {
         GridPane gridArriendo = new GridPane();
         gridArriendo.setHgap(10);
         gridArriendo.setVgap(10);
-        gridArriendo.addRow(0, new Label("Cliente"), cmbCliente);
+        gridArriendo.addRow(0, new Label("Cliente:"), cmbCliente);
         gridArriendo.addRow(1, new Label("Días:"), txtDiasArriendo);
         GridPane.setHgrow(cmbCliente, Priority.ALWAYS);
 
@@ -319,6 +319,7 @@ public class EquipoView {
             equipoController.terminarLimpieza(equipo);
             mostrarMensaje(Alert.AlertType.INFORMATION, "Equipo " + equipo.getCodigo()
                 + " limpio. Ahora está '" + equipo.getEstado() + "'.");
+            cargarEquipos();
         } catch (IllegalArgumentException | IllegalStateException e) {
             mostrarMensaje(Alert.AlertType.WARNING, e.getMessage());
         } catch (RuntimeException e) {

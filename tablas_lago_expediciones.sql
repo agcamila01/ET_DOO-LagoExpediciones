@@ -1,7 +1,5 @@
 DROP TABLE IF EXISTS equipo_outdoor CASCADE CONSTRAINTS;
 DROP TABLE IF EXISTS clientes CASCADE CONSTRAINTS;
-DROP TABLE IF EXISTS EQUIPO_OUTDOOR CASCADE CONSTRAINTS;
-DROP TABLE IF EXISTS CLIENTES CASCADE CONSTRAINTS;
 
 CREATE TABLE clientes (
     id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -21,7 +19,7 @@ CREATE TABLE equipo_outdoor (
     estado VARCHAR2(11) DEFAULT 'Disponible' NOT NULL CHECK (estado IN ('Disponible', 'Arrendado', 'En Limpieza')),
     condicion VARCHAR2(8) DEFAULT 'Bueno' NOT NULL CHECK (condicion IN ('Bueno', 'Regular', 'Averiado')),
     dias_arriendo NUMBER(2) DEFAULT 0 NOT NULL CHECK (dias_arriendo BETWEEN 0 AND 30),
-    tarifa_diaria NUMBER(6) NOT NULL CHECK (tarifa_diaria BETWEEN 1000 AND 10000),
+    tarifa_diaria NUMBER(6) NOT NULL CHECK (tarifa_diaria BETWEEN 1000 AND 100000),
 
     capacidad_personas NUMBER(2) CHECK (capacidad_personas BETWEEN 1 AND 10),
     es_impermeable CHAR(1) CHECK (es_impermeable IN ('S', 'N')),

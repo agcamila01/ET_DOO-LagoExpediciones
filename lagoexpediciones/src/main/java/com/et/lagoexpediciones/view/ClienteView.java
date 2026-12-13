@@ -25,7 +25,7 @@ public class ClienteView {
     private Cliente clienteSeleccionado = null;
 
     public VBox clienteData() {
-        VBox contenedorClientes = new VBox(10, crearBotonesCRUD(), crearTabla());
+        VBox contenedorClientes = new VBox(12, crearBotonesCRUD(), crearTabla());
         VBox.setVgrow(tablaClientes, Priority.ALWAYS);
         contenedorClientes.setPadding(new Insets(15));
         cargarClientes();
@@ -53,7 +53,7 @@ public class ClienteView {
         columnaCorreo.setPrefWidth(160);
 
         TableColumn<Cliente, String> columnaEquipos = new TableColumn<>("Equipos arrendados");
-        columnaEquipos.setCellValueFactory(new PropertyValueFactory<>("codigosEquipos"));;
+        columnaEquipos.setCellValueFactory(new PropertyValueFactory<>("codigosEquipos"));
 
         tablaClientes.getColumns().add(columnaId);
         tablaClientes.getColumns().add(columnaRun);
@@ -129,7 +129,10 @@ public class ClienteView {
     }
 
     private void mostrarMensaje(Alert.AlertType tipo, String mensaje) {
-        Alert alerta = new Alert(tipo, mensaje);
+        String texto = (mensaje == null || mensaje.isBlank())
+                ? "Ocurrió un error inesperado. Intente nuevamente."
+                : mensaje;
+        Alert alerta = new Alert(tipo, texto);
         alerta.setHeaderText(null);
         alerta.showAndWait();
     }
