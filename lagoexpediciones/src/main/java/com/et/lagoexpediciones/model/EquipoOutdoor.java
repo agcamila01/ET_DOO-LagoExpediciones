@@ -1,5 +1,7 @@
 package com.et.lagoexpediciones.model;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.List;
 
 public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
@@ -23,33 +25,24 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
     private Cliente cliente;
 
     public EquipoOutdoor(int id, String codigo, String marca, String modelo, String estado, String condicion, int diasArriendo, int tarifaDiaria) {
+        this(marca, modelo, estado, condicion, diasArriendo, tarifaDiaria);
         this.id = id;
         this.codigo = codigo;
-        this.marca = marca;
-        this.modelo = modelo;
-        this.estado = estado;
-        this.condicion = condicion;
-        this.diasArriendo = diasArriendo;
-        this.tarifaDiaria = tarifaDiaria;
     }
 
     public EquipoOutdoor(String marca, String modelo, String estado, String condicion, int diasArriendo, int tarifaDiaria) {
-        this.marca = marca;
-        this.modelo = modelo;
-        this.estado = estado;
-        this.condicion = condicion;
-        this.diasArriendo = diasArriendo;
-        this.tarifaDiaria = tarifaDiaria;
+        setMarca(marca);
+        setMarca(marca);
+        setEstado(estado);
+        setCondicion(condicion);
+        setDiasArriendo(diasArriendo);
+        setTarifaDiaria(tarifaDiaria);
     }
     public abstract String getTipoEquipo();
 
     public abstract int calcularCostoArriendo();
 
     public abstract String getCaracteristicas();
-
-    public int getCostoArriendo() {
-        return calcularCostoArriendo();
-    }
 
     @Override
     public String generarDetalleCobro() {
@@ -59,11 +52,18 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
 
         return "DETALLE DE COBRO - LAGO EXPEDICIONES\n" + "----------------------------------\n" + "Código: " + codigoDetalle + "\n" + "Tipo de Equipo: " + getTipoEquipo() + "\n"
         + "Marca/Modelo: " + marca + " / " + modelo + "\n" + "Estado: " + estado + "\n" + "Condicion: " + condicion + "\n" + "Cliente: " + clienteDetalle + "\n" + 
-        "Días de Arriendo: " + diasArriendo + "\n" + "Tarifa Diaria: " + tarifaDiaria + "\n";
+        "Días de Arriendo: " + diasArriendo + "\n" + "Tarifa Diaria: " + formatearMonto(tarifaDiaria) + "\n";
     }
 
     protected String lineaTotal() {
-        return "---------------------------------\n" + "TOTAL A PAGAR" + calcularCostoArriendo();
+        return "---------------------------------\n" + "TOTAL A PAGAR" + formatearMonto(calcularCostoArriendo());
+    }
+
+    public static String formatearMonto(int monto) {
+        DecimalFormatSymbols simbolos = new DecimalFormatSymbols();
+        simbolos.setGroupingSeparator('.');
+        simbolos.setMinusSign('-');
+        return new DecimalFormat("$#,##0", simbolos).format(monto);
     }
 
     public static String siguienteEstado(String estadoActual) {
@@ -72,6 +72,17 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
             throw new  IllegalArgumentException("Estado desconocido: " + estadoActual);
         }
         return ESTADOS.get((indice + 1) % ESTADOS.size());
+    }
+
+    private static String validarTexto(String valor, String campo) {
+        if (valor == null || valor.isBlank()) {
+            throw new IllegalArgumentException("El campo " + campo + " no puede estar vacío.");
+        }
+        String limpio = valor.trim();
+        if (limpio.length() < MIN_LARGO_TEXTO || limpio.length() > MAX_LARGO_TEXTO) {
+            throw new IllegalArgumentException("El campo " + campo + " debe tener entre " + MIN_LARGO_TEXTO + " y " + MAX_LARGO_TEXTO + " caracteres");
+        }
+        return limpio;
     }
 
     public boolean puedeCambiarEstado(String nuevoEstado) {
@@ -90,16 +101,12 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
         return codigo;
     }
 
-    public void setCodigo(String codigo) {
-        this.codigo = codigo;
-    }
-
     public String getMarca() {
         return marca;
     }
 
     public void setMarca(String marca) {
-        this.marca = marca;
+        this.marca = validarTexto(marca, "marca");
     }
     
     public String getModelo() {
@@ -107,7 +114,7 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
     }
 
     public void setModelo(String modelo) {
-        this.modelo = modelo;
+        this.modelo = validarTexto(modelo, "Modelo");
     }
 
     public String getEstado() {
@@ -115,6 +122,9 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
     }
 
     public void setEstado(String estado) {
+        if (!ESTADOS.contains(estado)) {
+            throw new IllegalArgumentException("Estado no válido. Opciones: " + ESTADOS);
+        }
         this.estado = estado;
     }
 
@@ -123,6 +133,9 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
     }
 
     public void setCondicion(String condicion) {
+        if (!CONDICIONES.contains(condicion)) {
+            throw new IllegalArgumentException("Condición no válida. Opciones: " + CONDICIONES);
+        }
         this.condicion = condicion;
     }
 
@@ -131,6 +144,9 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
     }
 
     public void setDiasArriendo(int diasArriendo) {
+        if (diasArriendo < MIN_DIAS || diasArriendo > MAX_DIAS) {
+            throw new IllegalArgumentException("Los días de arriendo deben estar entre " + MIN_DIAS + " y " + MAX_DIAS + ".");
+        }
         this.diasArriendo = diasArriendo;
     }
 
@@ -139,6 +155,9 @@ public abstract class EquipoOutdoor implements GeneradorDetalleCobro {
     }
 
     public void setTarifaDiaria(int tarifaDiaria) {
+        if (tarifaDiaria < MIN_TARIFA || tarifaDiaria > MAX_TARIFA) {
+            throw new IllegalArgumentException("La tarifa diaria debe estar entre " + MIN_TARIFA + " y " + MAX_TARIFA + ".");
+        }
         this.tarifaDiaria = tarifaDiaria;
     }
 

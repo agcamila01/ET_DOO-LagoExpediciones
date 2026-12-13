@@ -37,8 +37,8 @@ public class Carpa extends EquipoOutdoor {
 
     @Override
     public String generarDetalleCobro() {
-        return super.generarDetalleCobro() + "Capacidad: " + capacidadPersonas + " personas(s)\n" + "Impermeable: " + (esImpermeable ? "S" : "N") + "\n" + "Recargo impermeable por día: " + recargoImpermeable() + "\n"
-        + "Cálculo: " + getDiasArriendo() + " días x (" + getTarifaDiaria() + " + " + recargoImpermeable() + ")\n" + lineaTotal();
+        return super.generarDetalleCobro() + "Capacidad: " + capacidadPersonas + " personas(s)\n" + "Impermeable: " + (esImpermeable ? "Si" : "No") + "\n" + "Recargo impermeable por día: " + formatearMonto(recargoImpermeable()) + "\n"
+        + "Cálculo: " + getDiasArriendo() + " días x (" + formatearMonto(getTarifaDiaria()) + " + " + formatearMonto(recargoImpermeable()) + ")\n" + lineaTotal();
     }
     
     public int getCapacidadPersonas() {
@@ -46,6 +46,9 @@ public class Carpa extends EquipoOutdoor {
     }
 
     public void setCapacidadPersonas(int capacidadPersonas) {
+        if (capacidadPersonas < MIN_CAPACIDAD || capacidadPersonas > MAX_CAPACIDAD) {
+            throw new IllegalArgumentException("La capacidad debe estar entre " + MIN_CAPACIDAD + " y " + MAX_CAPACIDAD + " personas.");
+        }
         this.capacidadPersonas = capacidadPersonas;
     }
 
