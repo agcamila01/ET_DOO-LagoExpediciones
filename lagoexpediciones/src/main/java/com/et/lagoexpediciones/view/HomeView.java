@@ -9,11 +9,23 @@ public class HomeView {
     public void home(Stage homeStage) {
         TabPane tabPane = new TabPane();
 
-        Tab tabClientes = new Tab("Clientes", new ClienteView().clienteData());
+        ClienteView clienteView = new ClienteView();
+        Tab tabClientes = new Tab("Clientes", clienteView.clienteData());
         tabClientes.setClosable(false);
+        tabClientes.setOnSelectionChanged(e -> {
+            if (tabClientes.isSelected()) {
+                clienteView.cargarClientes();
+            }
+        });
         
-        Tab tabEquipos = new Tab("Equipos", new EquipoView().equiposData());
+        EquipoView equipoView = new EquipoView();
+        Tab tabEquipos = new Tab("Equipos", equipoView.equiposData());
         tabEquipos.setClosable(false);
+        tabEquipos.setOnSelectionChanged(e -> {
+            if (tabEquipos.isSelected()) {
+                equipoView.cargarEquipos();
+            }
+        });
 
         tabPane.getTabs().addAll(tabEquipos, tabClientes);
 
