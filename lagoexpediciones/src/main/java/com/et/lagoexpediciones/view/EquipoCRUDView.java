@@ -65,7 +65,9 @@ public class EquipoCRUDView {
     public void mostrar(Window ventanaPrincipal) {
         ventana.initOwner(ventanaPrincipal);
         ventana.initModality(Modality.WINDOW_MODAL);
-        ventana.setScene(new Scene(crearFormulario()));
+        Scene escena = new Scene(crearFormulario());
+        escena.getStylesheets().add(getClass().getResource("/css/style.css").toExternalForm());
+        ventana.setScene(escena);
         ventana.setResizable(false);
 
         if (equipoEditado == null) {
@@ -84,7 +86,7 @@ public class EquipoCRUDView {
 
     private VBox crearFormulario() {
         Label lblTitulo = new Label("Datos del equipo");
-        lblTitulo.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
+        lblTitulo.getStyleClass().add("titulo-seccion");
 
         txtDias.setPromptText(EquipoOutdoor.MIN_DIAS + " a " + EquipoOutdoor.MAX_DIAS);
         txtTarifa.setPromptText(EquipoOutdoor.MIN_TARIFA + " a " + EquipoOutdoor.MAX_TARIFA);
@@ -104,7 +106,7 @@ public class EquipoCRUDView {
         txtCodigo.setEditable(false);
         txtCodigo.setFocusTraversable(false);
         txtCodigo.setPromptText("Se asigna al registrar");
-        txtCodigo.setStyle("-fx-background-color: #eeeeee;");
+        txtCodigo.getStyleClass().add("campo-bloqueado");
 
         GridPane gridComun =  crearGrid();
         gridComun.addRow(0, new Label("Código:"), txtCodigo);
@@ -138,6 +140,8 @@ public class EquipoCRUDView {
         btnGuardar.setDefaultButton(true);
         btnCancelar.setCancelButton(true);
 
+        btnGuardar.getStyleClass().add("btn-primario");
+
         btnGuardar.setOnAction(e -> guardar());
         btnCancelar.setOnAction(e -> ventana.close());
 
@@ -150,6 +154,7 @@ public class EquipoCRUDView {
         VBox formulario = new VBox(12, lblTitulo, gridComun, panelEspecifico, filaBotones);
         formulario.setPadding(new Insets(15));
         formulario.setMinWidth(340);
+        formulario.getStyleClass().add("tarjeta");
         return formulario;
     }
     
@@ -258,7 +263,7 @@ public class EquipoCRUDView {
         panel.setHgap(10);
         panel.setVgap(10);
         panel.setPadding(new Insets(10, 0, 0, 0));
-        panel.setStyle("-fx-border-color: #dddddd transparent transparent transparent;");
+        panel.getStyleClass().add("panel-especifico");
     }
 
     private int leerEntero(TextField campo, String nombreCampo) {

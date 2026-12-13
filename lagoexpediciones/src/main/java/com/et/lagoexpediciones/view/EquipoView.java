@@ -124,6 +124,10 @@ public class EquipoView {
         tablaEquipos.getColumns().add(columnaTotal);
         tablaEquipos.getColumns().add(columnaCliente);
 
+        for (TableColumn<EquipoOutdoor, ?> columna : List.of(columnaDias, columnaTarifa, columnaTotal, columnaCliente)) {
+            columna.getStyleClass().add("-col-arriendo");
+        }
+
         SortedList<EquipoOutdoor> equiposOrdenados = new SortedList<>(equiposFiltrados);
         equiposOrdenados.comparatorProperty().bind(tablaEquipos.comparatorProperty());
         tablaEquipos.setItems(equiposOrdenados);
@@ -180,6 +184,10 @@ public class EquipoView {
         btnEditar.setOnAction(e -> abrirFormulario(equipoSeleccionado));
         btnEliminar.setOnAction(e -> eliminarEquipo());
 
+        btnNuevo.getStyleClass().add("btn-primario");
+        btnEditar.getStyleClass().add("btn-secundario");
+        btnEliminar.getStyleClass().add("btn-eliminar");
+
         btnEditar.disableProperty().bind(tablaEquipos.getSelectionModel().selectedItemProperty().isNull());
         btnEliminar.disableProperty().bind(tablaEquipos.getSelectionModel().selectedItemProperty().isNull());
         
@@ -196,7 +204,7 @@ public class EquipoView {
 
     private VBox crearPanelArriendo() {
         Label lblTitulo = new Label("Arriendo del equipo seleccionado");
-        lblTitulo.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
+        lblTitulo.getStyleClass().add("-titulo-seccion");
 
         cmbCliente.setConverter(new StringConverter<Cliente>() {
             @Override
@@ -227,6 +235,10 @@ public class EquipoView {
         btnDevolver.setOnAction(e -> devolverEquipo());
         btnTerminarLimpieza.setOnAction(e -> terminarLimpieza());
 
+        btnArrendar.getStyleClass().add("btn-primario");
+        btnDevolver.getStyleClass().add("btn-secundario");
+        btnTerminarLimpieza.getStyleClass().add("btn-secundario");
+
         VBox columnaBotones = new VBox(8, btnArrendar, btnDevolver, btnTerminarLimpieza);
         for (Button btn : List.of(btnArrendar, btnDevolver, btnTerminarLimpieza)) {
             btn.setMaxWidth(Double.MAX_VALUE);
@@ -236,7 +248,7 @@ public class EquipoView {
         panelArriendo.setPadding(new Insets(10));
         panelArriendo.setMinWidth(320);
         panelArriendo.setMaxWidth(320);
-        panelArriendo.setStyle("-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-background-radius: 5;");
+        panelArriendo.getStyleClass().add("tarjeta");
     
         actualizarSeccionArriendo(null);
         return panelArriendo;
@@ -331,7 +343,7 @@ public class EquipoView {
     private void mostrarDetalleCobro(GeneradorDetalleCobro boleta, String nombreCliente) {
         TextArea detalle = new TextArea(boleta.generarDetalleCobro());
         detalle.setEditable(false);
-        detalle.setStyle("-fx-font-family: 'Consolas', monospace;");
+        detalle.getStyleClass().add("detalle-cobro");
         detalle.setPrefSize(420, 330);
 
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);

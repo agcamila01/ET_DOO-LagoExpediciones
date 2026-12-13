@@ -36,7 +36,9 @@ public class ClienteCRUDView {
     public void mostrar(Window ventanaPrincipal) {
         ventana.initOwner(ventanaPrincipal);
         ventana.initModality(Modality.WINDOW_MODAL);
-        ventana.setScene(new Scene(crearFormulario()));
+        Scene escena = new Scene(crearFormulario());
+        escena.getStylesheets().add(getClass().getResource("/css/style.css").toExternalForm());
+        ventana.setScene(escena);
         ventana.setResizable(false);
 
         if (clienteEditado == null) {
@@ -51,7 +53,7 @@ public class ClienteCRUDView {
 
     private VBox crearFormulario() {
         Label lblTitulo = new Label("Datos del cliente");
-        lblTitulo.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
+        lblTitulo.getStyleClass().add("titulo-seccion");
 
         txtRun.setPromptText("12345678-9");
         txtNombre.setPromptText(Cliente.MIN_LARGO_NOMBRE + " a " + Cliente.MAX_LARGO_NOMBRE + " caracteres");
@@ -73,6 +75,8 @@ public class ClienteCRUDView {
         btnGuardar.setDefaultButton(true);
         btnCancelar.setCancelButton(true);
 
+        btnGuardar.getStyleClass().add("btn-primario");
+
         btnGuardar.setOnAction(e -> guardar());
         btnCancelar.setOnAction(e -> ventana.close());
 
@@ -85,6 +89,7 @@ public class ClienteCRUDView {
         VBox formulario = new VBox(10, lblTitulo, gridFormulario, filaBotones);
         formulario.setPadding(new Insets(15));
         formulario.setMinWidth(320);
+        formulario.getStyleClass().add("tarjeta");
         return formulario;
     }
 

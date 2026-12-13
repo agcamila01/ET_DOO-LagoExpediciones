@@ -1,8 +1,14 @@
 package com.et.lagoexpediciones.view;
 
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class HomeView {
@@ -29,7 +35,26 @@ public class HomeView {
 
         tabPane.getTabs().addAll(tabEquipos, tabClientes);
 
-        Scene scene = new Scene(tabPane, 1440, 720);
+        Label lblTitulo = new Label("Lago Expediciones");
+        lblTitulo.getStyleClass().add("home-titulo");
+        Label lblSubtitulo = new Label("Arriendo de Equipos Outdoor");
+        lblSubtitulo.getStyleClass().add("home-subtitulo");
+        VBox titulos = new VBox(2, lblTitulo, lblSubtitulo);
+        titulos.setAlignment(Pos.CENTER_LEFT);
+
+        Region logo = new Region();
+        logo.getStyleClass().add("home-logo");
+
+        HBox encabezado = new HBox(14, logo, titulos);
+        encabezado.setAlignment(Pos.CENTER_LEFT);
+        encabezado.getStyleClass().add("home-encabezado");
+
+        BorderPane contenido = new BorderPane();
+        contenido.setTop(encabezado);
+        contenido.setCenter(tabPane);
+
+        Scene scene = new Scene(contenido, 1440, 720);
+        scene.getStylesheets().add(getClass().getResource("/css/style.css").toExternalForm());
         homeStage.setTitle("Lago Expediciones - Arriendo de Equipos Outdoor");
         homeStage.setScene(scene);
         homeStage.show();

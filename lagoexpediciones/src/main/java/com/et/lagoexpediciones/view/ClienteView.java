@@ -83,6 +83,10 @@ public class ClienteView {
         btnEditar.setOnAction(e -> abrirFormulario(clienteSeleccionado));
         btnEliminar.setOnAction(e -> eliminarCliente());
 
+        btnNuevo.getStyleClass().add("btn-primario");
+        btnEditar.getStyleClass().add("btn-secundario");
+        btnEliminar.getStyleClass().add("btn-eliminar");
+
         btnEditar.disableProperty().bind(tablaClientes.getSelectionModel().selectedItemProperty().isNull());
         btnEliminar.disableProperty().bind(tablaClientes.getSelectionModel().selectedItemProperty().isNull());
 
